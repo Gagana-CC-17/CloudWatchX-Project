@@ -24,35 +24,7 @@ Database: PostgreSQL (/architecture/spring-boot/schema.sql)
 Host Monitoring Agent: Python 3 + psutil + requests (/architecture/python-agent/cloudwatchx_agent.py)
 Containerization: Docker & Docker Compose (/architecture/docker/docker-compose.yml)
 Project Structure
-Text
-├── architecture/
-│   ├── docker/
-│   │   └── docker-compose.yml          # PostgreSQL + Spring Boot + Frontend stack
-│   ├── python-agent/
-│   │   └── cloudwatchx_agent.py        # psutil host telemetry & heartbeat collector
-│   └── spring-boot/
-│       ├── CloudWatchXController.java  # Spring Boot REST API blueprint
-│       └── schema.sql                  # PostgreSQL relational schema
-├── src/
-│   ├── components/
-│   │   ├── layout/                     # Collapsible Sidebar & Header (search, alerts, theme)
-│   │   └── ui/                         # Status indicators, utilization bars, toast notifications
-│   ├── context/
-│   │   └── MonitoringContext.tsx       # Centralized state store & controlled simulation engine
-│   ├── data/
-│   │   └── initialData.ts              # Consistent baseline dataset (Server-01 to Server-06)
-│   ├── pages/                          # All 10 dashboard pages + ServerDetailsPage
-│   ├── services/
-│   │   └── apiClient.ts                # REST API client compatible with /api/* endpoints
-│   ├── types/
-│   │   └── monitoring.ts               # Shared TypeScript interfaces
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── server.ts                           # Express REST API + Vite server (Port 3000)
-├── package.json
-└── vite.config.ts
-REST API Endpoints
+
 The prototype server (server.ts) implements the Spring Boot-compatible API contract:
 Method	Endpoint	Description
 GET	/api/dashboard/overview	Fleet summary metrics and alert counts
