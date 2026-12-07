@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudwatchx-postgres
+    environment:
+      POSTGRES_DB: cloudwatchx
+      POSTGRES_USER: cloudwatchx
+      POSTGRES_PASSWORD: change_me_in_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../spring-boot/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  backend:
+    image: eclipse-temurin:21-jre-alpine
+    container_name: cloudwatchx-springboot
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cloudwatchx
+
+  frontend:
+    build:
+      context: ../../
+    container_name: cloudwatchx-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

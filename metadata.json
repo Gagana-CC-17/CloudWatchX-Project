@@ -1,0 +1,6 @@
+{
+  "name": "CloudWatchX",
+  "description": "Intelligent Cloud Server Monitoring Platform for centralized distributed infrastructure telemetry, resource analytics, and alert management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
